@@ -1783,6 +1783,8 @@ The declared value must be a boolean; anything else is an actionable configurati
 Rule `approval`, `min_confidence`, and `floor`, and profile `provider` and `floor` are optional declarations that only [typed dispatch resolution](#typed-dispatch-resolution-env-fm_dispatch_provider-fm_dispatch_model) applies in code; without that opt-in they are inert, and firstmate's own intake reads them as ordinary hints.
 The resolver supplies the fixed neutral Choice option `No listed rule applies to this task.` for work that matches no listed rule.
 
+A rule may also carry an optional `class` string. `bin/fm-route.sh` uses it for deterministic interactive routing (`fm-route.sh ship`, `review`, `scout`); the judgment resolver ignores `class`. Rules without it remain reachable only through the judgment path.
+
 - `approval` accepts only `"captain"` and means a task the rule matches is never dispatched from the tool's answer alone.
 
 `min_confidence` is a number from 0 through 1.
